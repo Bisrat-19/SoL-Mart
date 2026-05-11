@@ -8,7 +8,7 @@ export function getApiBase(): string {
   if (raw != null && String(raw).trim() !== '') {
     return String(raw).trim().replace(/\/$/, '');
   }
-  return 'http://localhost:3001';
+  return 'https://sol-mart.onrender.com';
 }
 
 const API_BASE = getApiBase();
