@@ -1,0 +1,33 @@
+# SoL Mart — Docker runs the API + static web UI only.
+# MySQL is NOT included: set DATABASE_URL to your existing database (Railway, cloud, or host).
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sol-mart-api
+    ports:
+      - "3001:3001"
+    env_file:
+      - backend/.env
+    environment:
+      PORT: "3001"
+      NODE_ENV: production
+    # Lets the API reach MySQL running on your machine (optional; not needed for cloud DB URLs)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""
+    container_name: sol-mart-web
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

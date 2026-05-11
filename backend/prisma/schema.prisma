@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  passwordHash String    @map("password_hash")
+  role         UserRole  @default(cashier)
+  status       UserStatus @default(active)
+  displayName  String?   @map("display_name")
+  email        String?
+  phone        String?
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum UserRole {
+  admin
+  cashier
+  inventory_manager
+}
+
+enum UserStatus {
+  active
+  inactive
+}
+
+model Supplier {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  address   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  products  Product[]
+
+  @@map("suppliers")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String
+  supplierId  Int      @map("supplier_id")
+  supplier    Supplier @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  price       Float    @default(0)
+  stock       Int      @default(0)
+  minStock    Int      @default(0) @map("min_stock")
+  expiryDate  String?  @map("expiry_date")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("products")
+}
+
+model Sale {
+  id            Int      @id @default(autoincrement())
+  total         Float    @default(0)
+  paymentMethod String   @map("payment_method") // cash, telebirr
+  createdAt     DateTime @default(now()) @map("created_at")
+  items         SaleItem[]
+
+  @@index([createdAt])
+  @@map("sales")
+}
+
+model SaleItem {
+  id         Int    @id @default(autoincrement())
+  saleId     Int    @map("sale_id")
+  sale       Sale   @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  productId  Int    @map("product_id")
+  productName String @map("product_name")
+  quantity   Int
+  unitPrice  Float  @map("unit_price")
+  subtotal   Float
+
+  @@index([saleId])
+  @@map("sale_items")
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  type      String   // sale, product_created, product_updated
+  message   String   @db.Text
+  metadata  Json?    // e.g. { saleId, productId }
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("notifications")
+}
