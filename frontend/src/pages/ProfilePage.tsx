@@ -116,6 +116,7 @@ const ProfilePage = () => {
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="Your display name"
               className="rounded-xl"
+              autoComplete="off"
             />
           </div>
           <div className="space-y-2">
@@ -130,6 +131,7 @@ const ProfilePage = () => {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               className="rounded-xl"
+              autoComplete="off"
             />
           </div>
           <div className="space-y-2">
@@ -143,6 +145,7 @@ const ProfilePage = () => {
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+251 ..."
               className="rounded-xl"
+              autoComplete="off"
             />
           </div>
           <Button type="submit" className="rounded-xl w-full" disabled={saving}>
@@ -168,6 +171,7 @@ const ProfilePage = () => {
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Enter current password"
               className="rounded-xl"
+              autoComplete="current-password"
             />
           </div>
           <div className="space-y-2">
@@ -180,6 +184,7 @@ const ProfilePage = () => {
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="At least 6 characters"
                 className="rounded-xl pr-10"
+                autoComplete="new-password"
               />
               <button
                 type="button"
@@ -199,6 +204,7 @@ const ProfilePage = () => {
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
               className="rounded-xl"
+              autoComplete="new-password"
             />
           </div>
           <Button type="submit" variant="outline" className="rounded-xl w-full" disabled={changingPassword}>

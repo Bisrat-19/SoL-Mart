@@ -227,6 +227,7 @@ const ProductsPage = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="rounded-xl bg-background/80 pl-9"
+              autoComplete="off"
             />
           </div>
           <Button onClick={openAdd} className="ml-auto rounded-xl" disabled={isLoading}>

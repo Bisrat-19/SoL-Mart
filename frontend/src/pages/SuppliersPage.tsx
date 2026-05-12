@@ -203,6 +203,7 @@ const SuppliersPage = () => {
                   className="mt-1.5 rounded-xl"
                   value={editing.name ?? ''}
                   onChange={(e) => setEditing({ ...editing, name: e.target.value })}
+                  autoComplete="off"
                 />
               </div>
               <div>
@@ -211,6 +212,7 @@ const SuppliersPage = () => {
                   className="mt-1.5 rounded-xl"
                   value={editing.phone ?? ''}
                   onChange={(e) => setEditing({ ...editing, phone: e.target.value })}
+                  autoComplete="off"
                 />
               </div>
               <div>
@@ -219,6 +221,7 @@ const SuppliersPage = () => {
                   className="mt-1.5 rounded-xl"
                   value={editing.email ?? ''}
                   onChange={(e) => setEditing({ ...editing, email: e.target.value })}
+                  autoComplete="off"
                 />
               </div>
               <div>
@@ -227,6 +230,7 @@ const SuppliersPage = () => {
                   className="mt-1.5 rounded-xl"
                   value={editing.address ?? ''}
                   onChange={(e) => setEditing({ ...editing, address: e.target.value })}
+                  autoComplete="off"
                 />
               </div>
               <Button onClick={handleSave} className="mt-2 rounded-xl" disabled={saving}>

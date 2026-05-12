@@ -186,9 +186,9 @@ const UsersPage = () => {
           <DialogHeader><DialogTitle>{editing?.id ? 'Edit User' : 'Add User'}</DialogTitle></DialogHeader>
           {editing && (
             <div className="grid gap-4 pt-2">
-              <div><Label>Username *</Label><Input className="mt-1.5 rounded-xl" value={editing.username} onChange={e => setEditing({ ...editing, username: e.target.value })} /></div>
-              {!editing.id && <div><Label>Password *</Label><Input type="password" className="mt-1.5 rounded-xl" placeholder="Min 6 characters" value={editing.password ?? ''} onChange={e => setEditing({ ...editing, password: e.target.value })} /></div>}
-              {editing.id && <div><Label>New password (leave blank to keep)</Label><Input type="password" className="mt-1.5 rounded-xl" placeholder="Optional" value={editing.password ?? ''} onChange={e => setEditing({ ...editing, password: e.target.value })} /></div>}
+              <div><Label>Username *</Label><Input className="mt-1.5 rounded-xl" value={editing.username} onChange={e => setEditing({ ...editing, username: e.target.value })} autoComplete="off" /></div>
+              {!editing.id && <div><Label>Password *</Label><Input type="password" className="mt-1.5 rounded-xl" placeholder="Min 6 characters" value={editing.password ?? ''} onChange={e => setEditing({ ...editing, password: e.target.value })} autoComplete="new-password" /></div>}
+              {editing.id && <div><Label>New password (leave blank to keep)</Label><Input type="password" className="mt-1.5 rounded-xl" placeholder="Optional" value={editing.password ?? ''} onChange={e => setEditing({ ...editing, password: e.target.value })} autoComplete="new-password" /></div>}
               <div>
                 <Label>Role *</Label>
                 <Select value={editing.role} onValueChange={v => setEditing({ ...editing, role: v as UserRole })}>

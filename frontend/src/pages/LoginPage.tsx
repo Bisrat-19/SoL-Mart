@@ -67,7 +67,7 @@ const LoginPage = () => {
           </div>
 
           <div className="panel-surface p-6 sm:p-7">
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5" autoComplete="off">
               <div className="space-y-2">
                 <Label htmlFor="username" className="text-sm font-medium">Username</Label>
                 <Input
@@ -76,6 +76,7 @@ const LoginPage = () => {
                   onChange={e => setUsername(e.target.value)}
                   placeholder="Enter your username"
                   className="h-12 rounded-xl bg-background/80 text-base"
+                  autoComplete="off"
                   autoFocus
                 />
               </div>
@@ -89,6 +90,7 @@ const LoginPage = () => {
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Enter your password"
                     className="h-12 rounded-xl bg-background/80 pr-12 text-base"
+                    autoComplete="new-password"
                   />
                   <button
                     type="button"

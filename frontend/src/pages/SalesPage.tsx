@@ -129,6 +129,7 @@ const SalesPage = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-9 h-11 rounded-xl"
+              autoComplete="off"
             />
           </div>
         </div>
