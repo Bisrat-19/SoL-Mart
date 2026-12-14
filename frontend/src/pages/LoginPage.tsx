@@ -21,10 +21,15 @@ const LoginPage = () => {
     if (!password.trim()) { setError('Password is required'); return; }
     setLoading(true);
     setError('');
-    const ok = await login(username.trim(), password);
-    setLoading(false);
-    if (ok) navigate('/dashboard');
-    else setError('Invalid credentials or inactive account');
+    try {
+      const ok = await login(username.trim(), password);
+      if (ok) navigate('/dashboard');
+      else setError('Invalid credentials or inactive account');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login failed');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

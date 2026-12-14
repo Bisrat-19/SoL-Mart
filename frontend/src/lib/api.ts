@@ -31,6 +31,10 @@ export async function authLogin(username: string, password: string): Promise<{ t
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password }),
   });
+  if (res.status === 429) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || 'Too many login attempts. Please try again later.');
+  }
   if (!res.ok) return null;
   const data = await res.json();
   return { token: data.token, user: data.user };
