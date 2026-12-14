@@ -74,7 +74,14 @@ App: `http://localhost:8080` (Vite default port in this project).
 
 ### 3. First use
 
-Open the app, log in with a user that exists in your database (create one via Prisma Studio or your admin flow if you have seed scripts).
+Create sample data and the first admin user (set `SEED_ADMIN_USERNAME` and `SEED_ADMIN_PASSWORD` in `backend/.env` first):
+
+```bash
+cd backend
+npx prisma db seed
+```
+
+Then open the app and log in with that admin account. Change the password from the Profile page, and create other staff accounts from the Users page.
 
 ---
 
