@@ -4,9 +4,11 @@ const compression = require('compression');
 const { testConnection } = require('./db');
 const mountRoutes = require('./routes');
 const errorHandler = require('./middleware/errorHandler');
+const config = require('./config');
 
 function createApp() {
   const app = express();
+  app.set('trust proxy', config.trustProxy);
 
   app.use(cors());
   app.use(compression());
