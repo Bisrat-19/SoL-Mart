@@ -1,9 +1,10 @@
 const { PrismaClient } = require('@prisma/client');
+const bcrypt = require('bcryptjs');
 
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Seeding database (Suppliers & Products)...');
+  console.log('Seeding database (Suppliers, Products & Admin user)...');
 
   // 1. Create Sample Suppliers (Idempotent)
   const suppliers = [
@@ -48,6 +49,28 @@ async function main() {
     }
   }
   console.log('✅ Products seeded/verified');
+
+  // 3. Create the first admin user (Idempotent, only when credentials are given)
+  const adminUsername = process.env.SEED_ADMIN_USERNAME;
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (adminUsername && adminPassword) {
+    const existing = await prisma.user.findUnique({ where: { username: adminUsername } });
+    if (existing) {
+      console.log(`ℹ️  User "${adminUsername}" already exists, not changed`);
+    } else {
+      await prisma.user.create({
+        data: {
+          username: adminUsername,
+          passwordHash: await bcrypt.hash(adminPassword, 10),
+          role: 'admin',
+          displayName: 'Administrator',
+        },
+      });
+      console.log(`✅ Admin user "${adminUsername}" created`);
+    }
+  } else {
+    console.log('ℹ️  No admin user created (set SEED_ADMIN_USERNAME and SEED_ADMIN_PASSWORD to create one)');
+  }
 
   console.log('Seed completed successfully!');
 }
