@@ -38,6 +38,7 @@ Edit `backend/.env` and set at least:
 | `PORT` | API port (default `3001`) |
 | `DATABASE_URL` | `mysql://USER:PASSWORD@HOST:PORT/DATABASE` |
 | `JWT_SECRET` | Long random string for JWT signing |
+| `CORS_ORIGIN` | Optional. Comma-separated frontend URLs allowed to call the API (set in production) |
 
 Install, sync schema, start:
 

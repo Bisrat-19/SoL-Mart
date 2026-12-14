@@ -4,11 +4,12 @@ const compression = require('compression');
 const { testConnection } = require('./db');
 const mountRoutes = require('./routes');
 const errorHandler = require('./middleware/errorHandler');
+const config = require('./config');
 
 function createApp() {
   const app = express();
 
-  app.use(cors());
+  app.use(cors(config.corsOrigins.length ? { origin: config.corsOrigins } : undefined));
   app.use(compression());
   app.use(express.json());
 
