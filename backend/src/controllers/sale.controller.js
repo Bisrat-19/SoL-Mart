@@ -43,10 +43,15 @@ async function checkout(req, res) {
           subtotal,
         });
 
-        await tx.product.update({
-          where: { id: productId },
+        // Check and decrement in one atomic UPDATE so concurrent checkouts
+        // can never take stock below zero (the read above may be stale).
+        const { count } = await tx.product.updateMany({
+          where: { id: productId, stock: { gte: qty } },
           data: { stock: { decrement: qty } },
         });
+        if (count === 0) {
+          throw new Error(`Insufficient stock for ${product.name}`);
+        }
       }
       if (lineItems.length === 0) {
         throw new Error('No valid items to checkout');
